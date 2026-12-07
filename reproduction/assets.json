@@ -1,0 +1,157 @@
+{
+  "source_run": 47809102412,
+  "archive_status": "Prepared and checksum-verified; not uploaded to GitHub Releases.",
+  "packages": [
+    {
+      "name": "PlyAttention_Experimental_Data.zip",
+      "bytes": 134756957,
+      "sha256": "3c5c0e61778f1d16203f37765d3f6670786a297e3110127c69d3333725bed33a",
+      "contents": "Original packed input, final evidence, earlier JSON reports, per-position NPZ metrics, representation samples and machine-derived numeric tables; 68 payload files."
+    },
+    {
+      "name": "PlyAttention_Checkpoints_Engine.zip",
+      "bytes": 517019216,
+      "sha256": "2a923629af7952a7c856d28faf0fb5e79160bf2b24c3292af732c3df1bac8983",
+      "runs": 12,
+      "weights": 24
+    },
+    {
+      "name": "PlyAttention_Checkpoints_Human.zip",
+      "bytes": 517045432,
+      "sha256": "d1a4b234d4b314efb1f8fbec182646f3ab19e6baf92022b01c9db7747058f9b3",
+      "runs": 12,
+      "weights": 24
+    }
+  ],
+  "checkpoint_scope": "Original selected (best validation NLL) and common 8000-step checkpoints for all 24 scratch runs, plus original per-run summaries/configs. Each weight is verified against its recorded original SHA-256. Other trajectory snapshots, optimizer states and earlier frozen-model weights are not in the three packages.",
+  "original_stage2_artifacts": [
+    {
+      "name": "engine-BASE-123-s2",
+      "id": 16065587119,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16065587119"
+    },
+    {
+      "name": "engine-BASE-42-s2",
+      "id": 16064263661,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16064263661"
+    },
+    {
+      "name": "engine-BASE-456-s2",
+      "id": 16066395326,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16066395326"
+    },
+    {
+      "name": "engine-CAH-123-s2",
+      "id": 16063889125,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16063889125"
+    },
+    {
+      "name": "engine-CAH-42-s2",
+      "id": 16064363413,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16064363413"
+    },
+    {
+      "name": "engine-CAH-456-s2",
+      "id": 16065731602,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16065731602"
+    },
+    {
+      "name": "engine-GLOBAL-123-s2",
+      "id": 16065671472,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16065671472"
+    },
+    {
+      "name": "engine-GLOBAL-42-s2",
+      "id": 16064094197,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16064094197"
+    },
+    {
+      "name": "engine-GLOBAL-456-s2",
+      "id": 16066340986,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16066340986"
+    },
+    {
+      "name": "engine-LOCAL-FFN-123-s2",
+      "id": 16064617966,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16064617966"
+    },
+    {
+      "name": "engine-LOCAL-FFN-42-s2",
+      "id": 16066011760,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16066011760"
+    },
+    {
+      "name": "engine-LOCAL-FFN-456-s2",
+      "id": 16064683348,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16064683348"
+    },
+    {
+      "name": "human-BASE-123-s2",
+      "id": 16076199070,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16076199070"
+    },
+    {
+      "name": "human-BASE-42-s2",
+      "id": 16075683310,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16075683310"
+    },
+    {
+      "name": "human-BASE-456-s2",
+      "id": 16077375745,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16077375745"
+    },
+    {
+      "name": "human-CAH-123-s2",
+      "id": 16076203455,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16076203455"
+    },
+    {
+      "name": "human-CAH-42-s2",
+      "id": 16076122287,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16076122287"
+    },
+    {
+      "name": "human-CAH-456-s2",
+      "id": 16076322999,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16076322999"
+    },
+    {
+      "name": "human-GLOBAL-123-s2",
+      "id": 16077710089,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16077710089"
+    },
+    {
+      "name": "human-GLOBAL-42-s2",
+      "id": 16076283763,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16076283763"
+    },
+    {
+      "name": "human-GLOBAL-456-s2",
+      "id": 16077035431,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16077035431"
+    },
+    {
+      "name": "human-LOCAL-FFN-123-s2",
+      "id": 16076971519,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16076971519"
+    },
+    {
+      "name": "human-LOCAL-FFN-42-s2",
+      "id": 16076466771,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16076466771"
+    },
+    {
+      "name": "human-LOCAL-FFN-456-s2",
+      "id": 16075014202,
+      "url": "https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16075014202"
+    }
+  ],
+  "excluded": [
+    "paper and LaTeX sources",
+    "figure documents",
+    "manually authored archive notes",
+    "duplicated planning material",
+    "full raw datasets"
+  ],
+  "notes": "The stage2 artifacts contain the full retained trajectory for each run, subject to original artifact retention. Re-running training from the exact input regenerates the retained trajectory. External dataset and weight terms apply."
+}
