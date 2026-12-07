@@ -8,7 +8,7 @@ Research implementation by Muhammad Fathy. The backbone and supporting code are 
 
 ## Repository layout
 
-- [main](https://github.com/fthyco/PlyAttention/tree/main): model, public Python API, and regression tests.
+- [main](https://github.com/fthyco/PlyAttention/tree/main): model and public Python API.
 - [experiment](https://github.com/fthyco/PlyAttention/tree/experiment): training, evaluation, baselines, diagnostics and reproduction instructions.
 
 ## Install and run
@@ -19,7 +19,6 @@ cd PlyAttention
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-python -m unittest discover -s tests -v
 ```
 
 ## Policy head
