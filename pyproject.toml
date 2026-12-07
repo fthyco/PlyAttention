@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plyattention"
+version = "0.1.0"
+description = "Move-conditioned contextual representations for chess transformers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Muhammad Fathy"}]
+dependencies = ["torch>=2.4", "numpy", "python-chess", "huggingface-hub"]
+
+[project.urls]
+Repository = "https://github.com/fthyco/PlyAttention"
+Upstream = "https://github.com/CSSLab/maia3"
+
+[tool.setuptools.packages.find]
+include = ["plyattention*", "maia3*"]
