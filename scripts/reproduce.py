@@ -101,8 +101,11 @@ def main():
         p.error("Positive worker/thread counts required")
     if a.phase == "quality" and a.stockfish is None:
         p.error("--stockfish is required for quality")
+    archive = a.input.expanduser().resolve() if a.input else None
+    if a.stockfish is not None:
+        a.stockfish = a.stockfish.expanduser().resolve()
     os.chdir(ROOT)
-    meta = install_input(a.input, a.download_original)
+    meta = install_input(archive, a.download_original)
     print("Verified original packed dataset:", meta["sizes"], flush=True)
     if a.phase in ("train", "all"):
         for arm in ARMS:
@@ -110,7 +113,9 @@ def main():
                 matrix(arm, "train", a.jobs, a.threads, stage)
     if a.phase in ("diagnose", "all"):
         for arm in ARMS:
-            matrix(arm, "diagnose", a.jobs, a.threads)
+            # Diagnostics share a probe path in the unchanged original implementation.
+            # Serialize model processes locally; each still uses the requested Torch threads.
+            matrix(arm, "diagnose", 1, a.threads)
     if a.phase in ("aggregate", "all"):
         stage_compact()
         command("experiments.cloud_scratch", "aggregate", "--incoming", INCOMING, threads=a.threads)

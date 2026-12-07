@@ -22,7 +22,7 @@ python -m unittest discover -s tests -v
 
 Original input: 50,000 train / 5,000 validation / 5,000 test, exact history, game-disjoint ALLIE rows; constant 1600 Elo. Engine top moves: Stockfish 17.1 at 8,000 nodes; 32,000-node reference on test. Four models, two targets, three seeds; 24 fresh initializations. All policy-path parameters trained. Auxiliaries are not trained.
 
-Original archive: [cloud-input artifact](https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16055006956). Download the original ZIP before expiration, or use `gh auth login` and the explicit download option. Original packed data hashes, source dataset revision, engine checksum and final evidence hashes are recorded in [reproduction/artifacts.json](../reproduction/artifacts.json). No credentials are included. Packed input remains an external asset; redistribution must respect dataset terms.
+Original archive: [cloud-input artifact](https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16055006956). Download the original ZIP before expiration, or use `gh auth login` and the explicit download option. Original packed data hashes, source dataset revision, engine checksum and final evidence hashes are recorded in [reproduction/artifacts.json](../reproduction/artifacts.json) and [the original input configuration](../reproduction/input-config.json). No credentials are included. Packed input remains an external asset; redistribution must respect dataset terms.
 
 ```bash
 # Verify exact data before spending compute.
@@ -35,7 +35,7 @@ python -m scripts.reproduce --phase all --jobs 4 --threads 1
 python -m scripts.reproduce --phase quality --stockfish /path/to/stockfish --quality-workers 4
 ```
 
-The phases can be launched separately: `train`, `diagnose`, `aggregate`, `quality`. Use a clean output directory for a new environment. The original trainer resumes from saved checkpoints, keeps the best validation checkpoint, and stops at the adaptive budget. The 50k cosine horizon, min 8k, patience 6k, delta 0.001 and fixed 8k comparison remain unchanged. Expect substantial CPU time and disk usage (multiple GB of checkpoints and CKA samples). Adjust jobs and threads to available cores.
+The local diagnostic model processes are intentionally serialized to avoid concurrent writes to the shared probe file. Training jobs may run in parallel. The phases can be launched separately: `train`, `diagnose`, `aggregate`, `quality`. Use a clean output directory for a new environment. The original trainer resumes from saved checkpoints, keeps the best validation checkpoint, and stops at the adaptive budget. The 50k cosine horizon, min 8k, patience 6k, delta 0.001 and fixed 8k comparison remain unchanged. Expect substantial CPU time and disk usage (multiple GB of checkpoints and CKA samples). Adjust jobs and threads to available cores.
 
 To run one job:
 
