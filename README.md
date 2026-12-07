@@ -10,7 +10,7 @@ The [main branch](https://github.com/fthyco/PlyAttention/tree/main) provides the
 2. [Reference test results](experiments/results/paired_scratch_test.csv) — all 24 scratch runs.
 3. [Reference representation results](experiments/results/paired_scratch_mechanisms.csv) — paired CAH/GLOBAL initialization and common 8k endpoint.
 4. [Artifact manifest](reproduction/artifacts.json) — pinned datasets, checksums and original run.
-5. [Reproduction assets](reproduction/ASSETS.md) — archival package and evidence verification.
+5. [Reproduction assets](reproduction/ASSETS.md) — published release downloads and evidence verification.
 6. [Source manifest](reproduction/source-manifest.json) — unchanged scientific source files and provenance.
 
 ## Experiment structure
@@ -27,4 +27,4 @@ The [main branch](https://github.com/fthyco/PlyAttention/tree/main) provides the
 
 CAH is the original experimental name of PlyAttention. The old identifiers are retained for exact checkpoint and result compatibility. No performance superiority is implied by the representation results.
 
-Upstream attribution and AGPL-3.0 license: [NOTICE.md](NOTICE.md), [LICENSE](LICENSE). The original code and recorded runs are preserved in [fthyco/maia3](https://github.com/fthyco/maia3/tree/049fe516d8bc30c278a68f269f60ac3b5647bbf4).
+Upstream attribution and AGPL-3.0 license: [NOTICE.md](NOTICE.md), [LICENSE](LICENSE). Original scientific source commit: `049fe516d8bc30c278a68f269f60ac3b5647bbf4`. Download the experimental data and weights from [release 1.0.0](https://github.com/fthyco/PlyAttention/releases/tag/1.0.0).

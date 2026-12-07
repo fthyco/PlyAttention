@@ -2,6 +2,7 @@
 import argparse
 import csv
 import hashlib
+import io
 import json
 from pathlib import Path
 import zipfile
@@ -66,6 +67,13 @@ def run(load, exact):
     compare("paired_scratch_test.csv", ("arm", "architecture", "seed"), t, exact)
     compare("paired_scratch_mechanisms.csv", ("arm", "seed", "step"), m, exact)
 
+def verify_archive(z):
+    for name, digest in MANIFEST["final_evidence"]["files_sha256"].items():
+        if hashlib.sha256(z.read(name)).hexdigest() != digest:
+            raise ValueError(f"Evidence hash mismatch: {name}")
+    run(lambda name: json.loads(z.read(name)), True)
+    print("Verified all archived final evidence hashes and reference CSVs.")
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     g = p.add_mutually_exclusive_group(required=True)
@@ -74,11 +82,18 @@ def main():
     a = p.parse_args()
     if a.archive:
         with zipfile.ZipFile(a.archive) as z:
-            for name, digest in MANIFEST["final_evidence"]["files_sha256"].items():
-                if hashlib.sha256(z.read(name)).hexdigest() != digest:
-                    raise ValueError(f"Evidence hash mismatch: {name}")
-            run(lambda name: json.loads(z.read(name)), True)
-            print("Verified all archived final evidence hashes and reference CSVs.")
+            member = MANIFEST["final_evidence"]["release_member"]
+            if member in z.namelist():
+                with a.archive.open("rb") as stream:
+                    if hashlib.file_digest(stream, "sha256").hexdigest() != MANIFEST["release"]["data"]["sha256"]:
+                        raise ValueError("Release data archive checksum mismatch")
+                payload = z.read(member)
+                if hashlib.sha256(payload).hexdigest() != MANIFEST["final_evidence"]["downloaded_zip_sha256"]:
+                    raise ValueError("Nested evidence archive checksum mismatch")
+                with zipfile.ZipFile(io.BytesIO(payload)) as nested:
+                    verify_archive(nested)
+            else:
+                verify_archive(z)
     else:
         run(lambda name: json.loads((a.directory / name).read_text()), False)
 

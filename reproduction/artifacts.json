@@ -9,7 +9,8 @@
     "artifact_id": 16055006956,
     "name": "cloud-input",
     "config_sha256": "e36ac87832ceccaf7218502540f30f18bfbc2d7a8fd5e63a18417a6feadb459b",
-    "downloaded_zip_sha256": "a8fcd379b1a80c77915e228d54af3389146c731b4a2f1d9bfbe6960a0a870c26"
+    "downloaded_zip_sha256": "a8fcd379b1a80c77915e228d54af3389146c731b4a2f1d9bfbe6960a0a870c26",
+    "release_member": "cloud-input.zip"
   },
   "final_evidence": {
     "artifact_id": 16077707442,
@@ -22,7 +23,21 @@
       "joint_quality/metrics.npz": "4d6551a1554bdbce615d58873f8012885a9e14091e2108a99bb46178e9c43b11",
       "engine/summary.json": "4243f3c75e2120b09d3a41b7021df16802430c11b1d18d01520efb0207213e60",
       "human/summary.json": "97bed815beef651dd53f6f3f5126f0a3bf4f2593849f61611fae8ede98c3f0e9"
-    }
+    },
+    "release_member": "final-paired-scratch-evidence.zip"
   },
-  "note": "GitHub Actions artifacts have finite retention. A downloaded copy is needed for long-term exact replay. ZIP byte hashes refer to the original downloaded ZIPs; directory validation uses file hashes."
+  "note": "Source repository/run identifiers are historical provenance only. The published PlyAttention release is the download source. Verify nested original ZIP and input file hashes.",
+  "release": {
+    "tag": "1.0.0",
+    "data": {
+      "url": "https://github.com/fthyco/PlyAttention/releases/download/1.0.0/PlyAttention_Experimental_Data.zip",
+      "sha256": "3c5c0e61778f1d16203f37765d3f6670786a297e3110127c69d3333725bed33a",
+      "bytes": 134756957
+    },
+    "checkpoints": {
+      "url": "https://github.com/fthyco/PlyAttention/releases/download/1.0.0/8000steps.zip",
+      "sha256": "48de54380ef30ad4ca707a49c1b5dd42fbe2c8368ac5d0583677c43cd11163b2",
+      "bytes": 172454431
+    }
+  }
 }

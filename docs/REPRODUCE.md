@@ -1,6 +1,6 @@
 # Reproduction guide
 
-This branch retains the original scientific implementation and protocol identifiers. CAH is the historical identifier for **PlyAttention**. Do not rename it inside old checkpoints or results. The original source was pinned at [049fe516](https://github.com/fthyco/maia3/tree/049fe516d8bc30c278a68f269f60ac3b5647bbf4). The original cloud run was [47809102412](https://github.com/fthyco/maia3/actions/runs/47809102412).
+This branch retains the original scientific implementation and protocol identifiers. CAH is the historical identifier for **PlyAttention**. Do not rename it inside old checkpoints or results. The original source commit was `049fe516d8bc30c278a68f269f60ac3b5647bbf4` and the original cloud run ID was `47809102412` (historical provenance).
 
 ## 1. Environment
 
@@ -21,12 +21,12 @@ python -m scripts.verify_source
 
 Original input: 50,000 train / 5,000 validation / 5,000 test, exact history, game-disjoint ALLIE rows; constant 1600 Elo. Engine top moves: Stockfish 17.1 at 8,000 nodes; 32,000-node reference on test. Four models, two targets, three seeds; 24 fresh initializations. All policy-path parameters trained. Auxiliaries are not trained.
 
-Original archive: [cloud-input artifact](https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16055006956). Download the original ZIP before expiration, or use `gh auth login` and the explicit download option. Original packed data hashes, source dataset revision, engine checksum and final evidence hashes are recorded in [reproduction/artifacts.json](../reproduction/artifacts.json) and [the original input configuration](../reproduction/input-config.json). No credentials are included. Packed input remains an external asset; redistribution must respect dataset terms.
+Download the published [experimental data archive](https://github.com/fthyco/PlyAttention/releases/download/1.0.0/PlyAttention_Experimental_Data.zip), which contains the exact `cloud-input.zip` and `final-paired-scratch-evidence.zip`. The reproduction script accepts the outer release ZIP or the extracted input ZIP. The automatic download option uses the public release and verifies its SHA-256, the nested input archive and all input payload hashes. Original source hashes and configuration are in [artifacts.json](../reproduction/artifacts.json) and [input-config.json](../reproduction/input-config.json). No credentials are included. Packed input remains an external asset; redistribution must respect dataset terms.
 
 ```bash
 # Verify exact data before spending compute.
-python -m scripts.reproduce --input /path/to/cloud-input.zip --phase verify
-# Alternatively, while the source artifact is available:
+python -m scripts.reproduce --input /path/to/PlyAttention_Experimental_Data.zip --phase verify
+# Alternatively, automatically download the public release:
 python -m scripts.reproduce --download-original --phase verify
 # Full training, representation analysis and aggregation.
 python -m scripts.reproduce --phase all --jobs 4 --threads 1
@@ -68,7 +68,7 @@ python -m experiments.end_to_end --stage all
 python -m experiments.engine_adaptation --stockfish /path/to/stockfish
 ```
 
-The first three ALLIE preparation modules reconstruct the source audit and exact history alignment. If the original packed scratch input has expired, these modules followed by `python -m experiments.engine_from_scratch --prepare-only --stockfish /path/to/stockfish` and `python -m experiments.cloud_scratch export --source results/human-fidelity` regenerate a campaign input. This may produce a different config SHA because the original exporter records environment/path-dependent metadata. The original exact-input wrapper intentionally rejects a regenerated config; use original per-run commands for a clearly labeled regenerated run, and compare split/array hashes against the original manifest. To evaluate archived data without retraining, download the original [final evidence artifact](https://github.com/fthyco/maia3/actions/runs/47809102412/artifacts/16077707442). Actions artifacts expire.
+The first three ALLIE preparation modules reconstruct the source audit and exact history alignment. If you need to regenerate the original packed scratch input, these modules followed by `python -m experiments.engine_from_scratch --prepare-only --stockfish /path/to/stockfish` and `python -m experiments.cloud_scratch export --source results/human-fidelity` regenerate a campaign input. This may produce a different config SHA because the original exporter records environment/path-dependent metadata. The original exact-input wrapper intentionally rejects a regenerated config; use original per-run commands for a clearly labeled regenerated run, and compare split/array hashes against the original manifest. To inspect original results without retraining, extract `final-paired-scratch-evidence.zip` from the published data archive.
 
 Additional original entry points:
 - `experiments.pilot`: early PGN pilot.
@@ -83,17 +83,17 @@ Original code is retained byte-for-byte to preserve scientific provenance and in
 
 ## 4. Evidence and publication
 
-`experiments/results/` contains the two original tracked preliminary reports and concise extracted reference tables from the final campaign. These CSVs are not a replacement for full reports, per-position arrays, original model weights, or datasets. The source run and exact file checksums are in the manifest. Store the original ZIPs permanently in an appropriate archive or release (subject to external data/weight licenses); the original Actions retention is finite. Do not claim the entire campaign has been rerun in this new repository until that run finishes.
+`experiments/results/` contains the two original tracked preliminary reports and concise extracted reference tables from the final campaign. These CSVs are not a replacement for full reports, per-position arrays, original model weights, or datasets. The source run and exact file checksums are in the manifest. The original ZIPs are published in PlyAttention release 1.0.0. Do not claim the entire campaign has been rerun in this new repository until that run finishes.
 
 ## 5. Verify original reports or compare a reproduced campaign
 
 ```bash
 # Byte-level verification plus reference-table comparison:
-python -m scripts.check_evidence --archive /path/to/final-paired-scratch-evidence.zip
+python -m scripts.check_evidence --archive /path/to/PlyAttention_Experimental_Data.zip
 # Numeric differences between your completed campaign and the reference CSVs:
 python -m scripts.check_evidence --directory cloud-study
 ```
 
 The second command reports the largest absolute difference in each comparable metric and checks row identity. It does not impose a universal tolerance across hardware or require an identical adaptive stop step. Differences in stop/selection steps are reported separately.
 
-See [ASSETS.md](../reproduction/ASSETS.md) for the separately prepared, checksummed reproduction asset bundle and long-term archiving instructions. The bundle is not stored in Git history.
+See [ASSETS.md](../reproduction/ASSETS.md) for the published experimental data and common-step checkpoint archive. Other trajectory weights are not included and may require retraining.

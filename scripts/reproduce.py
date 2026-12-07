@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,27 @@ def verify_input(root):
             raise ValueError(f"Input hash mismatch: {name}")
     return meta
 
+def extract_input(archive, tmp):
+    # Support both the published release ZIP and the original input ZIP.
+    with zipfile.ZipFile(archive) as z:
+        member = MANIFEST["cloud_input"]["release_member"]
+        if member in z.namelist():
+            if sha(archive) != MANIFEST["release"]["data"]["sha256"]:
+                raise ValueError("Release data archive checksum mismatch")
+            inner = tmp / member
+            with z.open(member) as src, inner.open("wb") as dst:
+                shutil.copyfileobj(src, dst)
+            if sha(inner) != MANIFEST["cloud_input"]["downloaded_zip_sha256"]:
+                raise ValueError("Original input ZIP checksum mismatch")
+            extract_input(inner, tmp)
+            inner.unlink()
+            return
+        for item in z.infolist():
+            dest = (tmp / item.filename).resolve()
+            if not dest.is_relative_to(tmp.resolve()):
+                raise ValueError("Unsafe archive path")
+        z.extractall(tmp)
+
 def install_input(archive, download):
     if INPUT.exists():
         return verify_input(INPUT)
@@ -40,18 +62,18 @@ def install_input(archive, download):
     with tempfile.TemporaryDirectory(dir=INPUT.parent) as td:
         tmp = Path(td)
         if archive:
-            with zipfile.ZipFile(archive) as z:
-                for member in z.infolist():
-                    dest = (tmp / member.filename).resolve()
-                    if not dest.is_relative_to(tmp.resolve()):
-                        raise ValueError("Unsafe archive path")
-                z.extractall(tmp)
+            extract_input(archive, tmp)
         elif download:
-            subprocess.run(["gh", "run", "download", str(MANIFEST["source_run"]),
-                            "--repo", MANIFEST["source_repo"], "--name", "cloud-input",
-                            "--dir", str(tmp)], check=True)
+            package = tmp / "release.zip"
+            print("Downloading PlyAttention release data...", flush=True)
+            with urllib.request.urlopen(MANIFEST["release"]["data"]["url"], timeout=120) as src, package.open("wb") as dst:
+                shutil.copyfileobj(src, dst)
+            if sha(package) != MANIFEST["release"]["data"]["sha256"]:
+                raise ValueError("Release data archive checksum mismatch")
+            extract_input(package, tmp)
+            package.unlink()
         else:
-            raise FileNotFoundError("Use --input /path/to/cloud-input.zip or --download-original (while available)")
+            raise FileNotFoundError("Use --input /path/to/PlyAttention_Experimental_Data.zip or --download-original")
         verify_input(tmp)
         shutil.copytree(tmp, INPUT)
     return verify_input(INPUT)
@@ -89,8 +111,8 @@ def stage_compact():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--input", type=Path, help="Original cloud-input.zip")
-    p.add_argument("--download-original", action="store_true")
+    p.add_argument("--input", type=Path, help="Published data release ZIP or original cloud-input.zip")
+    p.add_argument("--download-original", action="store_true", help="Download verified public PlyAttention release data")
     p.add_argument("--phase", choices=("verify", "train", "diagnose", "aggregate", "quality", "all"), default="verify")
     p.add_argument("--jobs", type=int, default=1, help="Concurrent model processes")
     p.add_argument("--threads", type=int, default=4, help="Torch threads per process")
