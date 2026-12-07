@@ -1,0 +1,3 @@
+# Reference results
+
+`p0.json` and `pilot.json` are the original tracked reports. The two CSVs were extracted from the original final paired scratch evidence (run 47809102412), rounded to 10 decimal places. In the test CSV, target equals the training arm, accuracy is a fraction, and selected means the lowest validation NLL checkpoint. In the mechanisms CSV, rank is the final-action effective rank; CKA compares CAH against GLOBAL; intervention deltas are CAH validation NLL under the arm's target. Step 0 and 8,000 use aligned comparisons; this is a compact reference subset only. See the manifest and complete external original report for all measurements and intervals.

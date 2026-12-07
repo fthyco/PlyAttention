@@ -1,0 +1,8 @@
+# Install torch==2.15.0 from the CPU index separately (see docs/REPRODUCE.md).
+numpy==2.5.5
+pyarrow==26.0.1
+python-chess==1.999
+chess==1.11.2
+huggingface-hub==2.6.0
+requests==2.34.2
+zstandard==0.26.0

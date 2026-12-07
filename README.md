@@ -1,49 +1,29 @@
-# PlyAttention
+# PlyAttention — Experiments
 
-**Move-conditioned contextual representations in chess transformers**
+Move-conditioned contextual representations in chess transformers. Research implementation by Muhammad Fathy.
 
-PlyAttention constructs a token for each legal move from its source square, destination square and promotion type, then lets that token retrieve its own context from the 64 encoded board squares via cross-attention. The contextualized move token is scored by a shared policy head.
+The [main branch](https://github.com/fthyco/PlyAttention/tree/main) provides the model-only Python API. This branch contains the original model, scientific experiments, data preparation, controls, diagnostics and reproducibility entry points.
 
-Research implementation by Muhammad Fathy. The backbone and supporting code are derived from [Maia-3 / Chessformer](https://github.com/CSSLab/maia3) (Monroe et al., [Chessformer](https://arxiv.org/abs/2605.19091)). This is an independent research extension, not an official Maia-3 release.
+## Start here
 
-## Repository layout
+1. [Reproduction guide](docs/REPRODUCE.md) — environment, exact data, original commands, and local/parallel replay.
+2. [Reference test results](experiments/results/paired_scratch_test.csv) — all 24 scratch runs.
+3. [Reference representation results](experiments/results/paired_scratch_mechanisms.csv) — paired CAH/GLOBAL initialization and common 8k endpoint.
+4. [Artifact manifest](reproduction/artifacts.json) — pinned datasets, checksums and original run.
+5. [Source manifest](reproduction/source-manifest.json) — unchanged scientific source files and provenance.
 
-- [main](https://github.com/fthyco/PlyAttention/tree/main): model, public Python API, and regression tests.
-- [experiment](https://github.com/fthyco/PlyAttention/tree/experiment): training, evaluation, baselines, diagnostics and reproduction instructions.
+## Experiment structure
 
-## Install and run
+| Module family | Purpose |
+| --- | --- |
+| `cloud_scratch`, `engine_from_scratch`, `human_from_scratch` | matched objectives, original training and evaluation |
+| `scratch_mechanisms`, `portable_quality` | CKA, geometry, attention, probes, gradients, context interventions and move quality |
+| `cah_controls`, `checkpoint_study`, `checkpoint_evaluation`, `run_study` | frozen encoder, parameter-matched controls and trajectory evaluation |
+| `distribution_audit`, `allie_reference`, `allie_history`, `allie_streaming` | dataset validation, exact-history reconstruction and full ALLIE evaluation |
+| `allie_behavior`, `allie_error`, `allie_temporal`, `allie_remaining_diagnostics` | behavior and secondary diagnostics |
+| `allie_joint_scale`, `end_to_end`, `engine_adaptation` | scaling, fine-tuning and transfer |
+| `verify`, `pilot`, `cah_campaign*`, `cpu_speed_benchmark` | preliminary verification and historical campaigns |
 
-```bash
-git clone https://github.com/fthyco/PlyAttention.git
-cd PlyAttention
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e .
-python -m unittest discover -s tests -v
-```
+CAH is the original experimental name of PlyAttention. The old identifiers are retained for exact checkpoint and result compatibility. No performance superiority is implied by the representation results.
 
-## Policy head
-
-```python
-import chess
-import torch
-from plyattention import PlyAttentionHead, legal_moves_to_actions, collate_legal_actions
-
-board = chess.Board()
-actions = collate_legal_actions([legal_moves_to_actions(board)])
-head = PlyAttentionHead(d_model=256, num_heads=8).eval()
-# Example encoder output, not a trained model.
-B = torch.randn(1, 64, 256)
-with torch.inference_mode():
-    result = head(B, actions["src_sq"], actions["dst_sq"],
-                  actions["promo_type"], actions["action_mask"],
-                  return_details=True, return_attention=True)
-print(result.policy_probs.shape)
-print(result.attention_weights.shape)
-```
-
-`PlyAttentionModel` is the complete Chessformer-based model; `PlyAttentionHead` is the reusable move-conditioned policy head. `ActionToBoardCrossAttention` is the context block. The original `maia3` module paths and CAH class names remain internally available to preserve checkpoint compatibility and exact experimental provenance. Newly initialized weights are not a trained policy; official Maia-3 weights cannot supply a trained PlyAttention head. The scratch campaign trained the policy path only; its auxiliary WDL/ponder heads should not be interpreted as trained outputs.
-
-## Provenance and license
-
-Original experimental source: [fthyco/maia3 at 049fe516](https://github.com/fthyco/maia3/tree/049fe516d8bc30c278a68f269f60ac3b5647bbf4). The numerical model code is retained unchanged. See [LICENSE](LICENSE) (AGPL-3.0) and [NOTICE.md](NOTICE.md). For experiment replication see the experiment branch.
+Upstream attribution and AGPL-3.0 license: [NOTICE.md](NOTICE.md), [LICENSE](LICENSE). The original code and recorded runs are preserved in [fthyco/maia3](https://github.com/fthyco/maia3/tree/049fe516d8bc30c278a68f269f60ac3b5647bbf4).

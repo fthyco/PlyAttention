@@ -1,0 +1,28 @@
+{
+  "source_repo": "fthyco/maia3",
+  "source_run": 47809102412,
+  "dataset_repo": "mcmcmcmc/maia3-training-data",
+  "dataset_revision": "5d60cb475b0dc3646d8e78a867266ae40b5f3219",
+  "official_5m_sha256": "ba14208b2992d85502f5fb501934abf6aaaeb355e9f3fdf90e326911f562524f",
+  "stockfish_sha256": "0fd9f5995bceb762f4c87bb577b99de28f0782456b609cb09a47852bba1a4af8",
+  "cloud_input": {
+    "artifact_id": 16055006956,
+    "name": "cloud-input",
+    "config_sha256": "e36ac87832ceccaf7218502540f30f18bfbc2d7a8fd5e63a18417a6feadb459b",
+    "downloaded_zip_sha256": "a8fcd379b1a80c77915e228d54af3389146c731b4a2f1d9bfbe6960a0a870c26"
+  },
+  "final_evidence": {
+    "artifact_id": 16077707442,
+    "name": "final-paired-scratch-evidence",
+    "downloaded_zip_sha256": "3de8e083b842925ab627bc02e0e739eaab89672cac6a01198b8556529b844409",
+    "files_sha256": {
+      "matched_objective_summary.json": "04e4c6578cca4f4c2a8e44d17fd93e2682272d2484eb466002cb1aa6ae13c5b9",
+      "scratch_mechanisms_summary.json": "5df535c5d51bedc78704056fc757ccd6acee404c064302692bb77301e8536770",
+      "joint_move_quality_summary.json": "b1916a3938b35d37bd5a1cf3d805ef5d3f339c5e7196b664b49095fb012db463",
+      "joint_quality/metrics.npz": "4d6551a1554bdbce615d58873f8012885a9e14091e2108a99bb46178e9c43b11",
+      "engine/summary.json": "4243f3c75e2120b09d3a41b7021df16802430c11b1d18d01520efb0207213e60",
+      "human/summary.json": "97bed815beef651dd53f6f3f5126f0a3bf4f2593849f61611fae8ede98c3f0e9"
+    }
+  },
+  "note": "GitHub Actions artifacts have finite retention. A downloaded copy is needed for long-term exact replay. ZIP byte hashes refer to the original downloaded ZIPs; directory validation uses file hashes."
+}
