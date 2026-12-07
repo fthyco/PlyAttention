@@ -10,7 +10,8 @@ The [main branch](https://github.com/fthyco/PlyAttention/tree/main) provides the
 2. [Reference test results](experiments/results/paired_scratch_test.csv) — all 24 scratch runs.
 3. [Reference representation results](experiments/results/paired_scratch_mechanisms.csv) — paired CAH/GLOBAL initialization and common 8k endpoint.
 4. [Artifact manifest](reproduction/artifacts.json) — pinned datasets, checksums and original run.
-5. [Source manifest](reproduction/source-manifest.json) — unchanged scientific source files and provenance.
+5. [Reproduction assets](reproduction/ASSETS.md) — archival package and evidence verification.
+6. [Source manifest](reproduction/source-manifest.json) — unchanged scientific source files and provenance.
 
 ## Experiment structure
 

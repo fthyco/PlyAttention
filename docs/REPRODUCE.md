@@ -85,3 +85,16 @@ Original code is retained byte-for-byte to preserve scientific provenance and in
 ## 4. Evidence and publication
 
 `experiments/results/` contains the two original tracked preliminary reports and concise extracted reference tables from the final campaign. These CSVs are not a replacement for full reports, per-position arrays, original model weights, or datasets. The source run and exact file checksums are in the manifest. Store the original ZIPs permanently in an appropriate archive or release (subject to external data/weight licenses); the original Actions retention is finite. Do not claim the entire campaign has been rerun in this new repository until that run finishes.
+
+## 5. Verify original reports or compare a reproduced campaign
+
+```bash
+# Byte-level verification plus reference-table comparison:
+python -m scripts.check_evidence --archive /path/to/final-paired-scratch-evidence.zip
+# Numeric differences between your completed campaign and the reference CSVs:
+python -m scripts.check_evidence --directory cloud-study
+```
+
+The second command reports the largest absolute difference in each comparable metric and checks row identity. It does not impose a universal tolerance across hardware or require an identical adaptive stop step. Differences in stop/selection steps are reported separately.
+
+See [ASSETS.md](../reproduction/ASSETS.md) for the separately prepared, checksummed reproduction asset bundle and long-term archiving instructions. The bundle is not stored in Git history.
