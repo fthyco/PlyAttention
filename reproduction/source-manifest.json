@@ -41,9 +41,7 @@
     "maia3/models.py": "3b23ed58102ab503526a6df18e0a56a63d6ae007",
     "maia3/models_cf_act.py": "0be45a9c0d1094956d681b0d668d586c0c55775a",
     "maia3/models_cf_cah.py": "83bf524130eda27294834bd32e9791925594098e",
-    "maia3/utils.py": "2ae81817513a96dd5c6b5e3571d706f27972a647",
-    "tests/test_cf_act.py": "989f00ca9a2128d68e3deffb4d319692bef5497a",
-    "tests/test_cf_cah.py": "30499c848a4a477d6217dcff0d20a77327a6f6ad"
+    "maia3/utils.py": "2ae81817513a96dd5c6b5e3571d706f27972a647"
   },
   "omitted": [
     "legacy code/ compatibility shims",
@@ -51,7 +49,8 @@
     "old auto-triggered workflows with machine-specific paths",
     "archive_engine_trajectory.py (recovery watcher)",
     "recover_end_to_end.py (one-off recovery)",
-    "old preliminary planning documents"
+    "old preliminary planning documents",
+    "repository CI workflows and standalone regression tests (available in original pinned source)"
   ],
   "note": "Original model and experiment source blobs are unchanged. New portable entry points are separately maintained."
 }

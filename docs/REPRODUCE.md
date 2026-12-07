@@ -15,7 +15,6 @@ python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.
 python -m pip install -r requirements-repro.txt
 python -m pip install -e .
 python -m scripts.verify_source
-python -m unittest discover -s tests -v
 ```
 
 ## 2. Primary study — matched scratch objectives
